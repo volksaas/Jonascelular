@@ -238,6 +238,67 @@ footer{padding:56px 0 calc(28px + env(safe-area-inset-bottom));text-align:center
 button.card{width:100%;font:inherit;color:var(--w);cursor:pointer;-webkit-appearance:none;appearance:none}
 button.pbtn{font-family:var(--f);color:var(--w);cursor:pointer;-webkit-appearance:none;appearance:none}
 
+/* ---- Wi-Fi & Pix (same language as channels/sheets) ---- */
+button.ch{width:100%;text-align:left;font:inherit;color:var(--w);cursor:pointer;-webkit-appearance:none;appearance:none}
+.kx-hero{position:relative;display:grid;place-items:center;height:96px;margin:2px 0 14px}
+.kx-glow{position:absolute;width:150px;height:96px;border-radius:50%;background:radial-gradient(closest-side,rgba(253,232,1,.12),transparent);opacity:0;transition:opacity .9s var(--ease) .15s}
+.kx-glow-pix{background:radial-gradient(closest-side,rgba(50,188,173,.16),transparent)}
+.sheet.on .kx-glow{opacity:1}
+.ic-wifi .yy{stroke:#FDE801}
+.wf-big{width:66px;height:66px}
+.wf-big .yy{stroke:#FDE801}
+.sheet.on .wf-big .wf-dot,.sheet.on .wf-big .wf-a1,.sheet.on .wf-big .wf-a2,.sheet.on .wf-big .wf-a3{animation:arcIn .55s var(--ease) both}
+.sheet.on .wf-big .wf-dot{animation-delay:.12s}
+.sheet.on .wf-big .wf-a1{animation-delay:.24s}
+.sheet.on .wf-big .wf-a2{animation-delay:.36s}
+.sheet.on .wf-big .wf-a3{animation-delay:.48s}
+@keyframes arcIn{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+.pix-big{width:58px;height:58px}
+.sheet.on .pix-big{animation:pixIn .8s var(--ease) .1s both}
+@keyframes pixIn{from{opacity:0;transform:scale(.82) rotate(-45deg)}to{opacity:1;transform:none}}
+.kv{border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.02)}
+.kv-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:66px;padding:12px 12px 12px 16px}
+.kv-row+.kv-row{border-top:1px solid var(--line)}
+.kv-txt{display:flex;flex-direction:column;gap:5px;min-width:0}
+.kv-val{font-size:17px;font-weight:600;letter-spacing:-.015em;color:var(--w);word-break:break-word}
+.kv-secret{letter-spacing:.08em}
+.kv-secret.shown{letter-spacing:.02em}
+.kv-key{font-size:21px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.kv-acts{display:flex;gap:8px;flex:none}
+.kv-btn{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 12px;border-radius:11px;border:1px solid var(--line2);background:rgba(255,255,255,.03);font-size:13.5px;font-weight:600;color:#E4E4E7;flex:none;transition:background .2s,border-color .2s,transform .2s var(--ease),color .2s}
+.kv-btn:hover{background:rgba(255,255,255,.06);border-color:rgba(245,245,245,.24)}
+.kv-btn:active{transform:scale(.95)}
+.kv-btn svg{width:16px;height:16px}
+.kv-btn.ok{border-color:rgba(253,232,1,.6);color:#fff}
+.kv-btn.ok svg{color:var(--y)}
+.kv-ico{width:40px;padding:0;justify-content:center}
+.kv-ico .eye-off{display:none}
+.kv-ico[aria-pressed="true"] .eye-on{display:none}
+.kv-ico[aria-pressed="true"] .eye-off{display:block}
+.manual{margin-top:14px}
+.manual .lb{display:block;margin:0 0 8px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.manual .in{-webkit-user-select:text;user-select:text}
+.manual .note{margin-top:8px}
+.kx-step{margin-top:14px}
+.steps{list-style:none;margin:16px 0 4px;padding:0;display:grid;gap:10px}
+.steps li{display:flex;gap:12px;align-items:flex-start;color:var(--mut);font-size:14px;line-height:1.4}
+.steps .mono{color:var(--y);margin-top:2px}
+.cpy-main{position:relative;display:flex;align-items:center;justify-content:space-between;width:100%;height:56px;padding:0 6px 0 18px;border-radius:15px;
+  background:linear-gradient(180deg,#1A1C20,#111215);border:1px solid var(--line2);box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+  font:inherit;font-weight:600;font-size:16px;letter-spacing:-.01em;color:var(--w);cursor:pointer;transition:transform .25s var(--ease),border-color .25s}
+.cpy-main:hover{border-color:rgba(245,245,245,.26)}
+.cpy-main:active{transform:scale(.98)}
+.cpy-main .end{width:44px;height:44px;border-radius:11px;background:var(--y);color:#050505;display:grid;place-items:center;position:relative;transition:transform .35s var(--ease)}
+.cpy-main:active .end{transform:scale(.92)}
+.cpy-main .end svg{width:19px;height:19px;grid-area:1/1}
+.cpy-main .i-check{opacity:0;stroke-dasharray:24;stroke-dashoffset:24}
+.cpy-main.ok{border-color:rgba(253,232,1,.55)}
+.cpy-main.ok .i-copy{opacity:0;transition:opacity .15s}
+.cpy-main.ok .i-check{opacity:1;animation:chk .5s var(--ease) .05s forwards}
+.cpy-main.ok .end{animation:pop .45s var(--ease)}
+@keyframes chk{to{stroke-dashoffset:0}}
+@keyframes pop{40%{transform:scale(1.1)}100%{transform:none}}
+
 /* ============ BOTTOM SHEETS ============ */
 .scrim{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .35s var(--ease),visibility 0s .35s}
 .scrim.on{opacity:1;visibility:visible;transition:opacity .35s var(--ease)}
@@ -438,6 +499,16 @@ details.pv[open] summary svg{transform:rotate(180deg)}
           <span class="tx"><span class="tt">Instagram</span><span class="ss">Confira aparelhos e novidades</span></span>
           <span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
         </a>
+        <button type="button" class="ch in-up" style="--d:1.15s" data-open="wifi" aria-haspopup="dialog" aria-controls="sh-wifi">
+          <svg class="ic ic-wifi" viewBox="0 0 24 24" fill="none" stroke="#F5F5F5" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path class="wf-a3" d="M2.5 9.2a14 14 0 0 1 19 0"/><path class="wf-a2" d="M5.6 12.6a9.4 9.4 0 0 1 12.8 0"/><path class="wf-a1 yy" d="M8.8 15.9a4.8 4.8 0 0 1 6.4 0"/><circle class="wf-dot" cx="12" cy="19.4" r="1.25" fill="#FDE801" stroke="none"/></svg>
+          <span class="tx"><span class="tt">Wi-Fi para clientes</span><span class="ss">Conecte-se à nossa rede.</span></span>
+          <span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </button>
+        <button type="button" class="ch in-up" style="--d:1.25s" data-open="pix" aria-haspopup="dialog" aria-controls="sh-pix">
+          <svg class="ic ic-pix" viewBox="0 0 24 24" aria-hidden="true"><path fill="#32BCAD" d="M5.283 18.36a3.505 3.505 0 0 0 2.493-1.032l3.6-3.6a.684.684 0 0 1 .946 0l3.613 3.613a3.504 3.504 0 0 0 2.493 1.032h.71l-4.56 4.56a3.647 3.647 0 0 1-5.156 0L4.85 18.36ZM18.428 5.627a3.505 3.505 0 0 0-2.493 1.032l-3.613 3.614a.67.67 0 0 1-.946 0l-3.6-3.6A3.505 3.505 0 0 0 5.283 5.64h-.434l4.573-4.572a3.646 3.646 0 0 1 5.156 0l4.559 4.559ZM1.068 9.422 3.79 6.699h1.492a2.483 2.483 0 0 1 1.744.722l3.6 3.6a1.73 1.73 0 0 0 2.443 0l3.614-3.613a2.482 2.482 0 0 1 1.744-.723h1.767l2.737 2.737a3.646 3.646 0 0 1 0 5.156l-2.736 2.736h-1.768a2.482 2.482 0 0 1-1.744-.722l-3.613-3.613a1.77 1.77 0 0 0-2.444 0l-3.6 3.6a2.483 2.483 0 0 1-1.744.722H3.791l-2.723-2.723a3.646 3.646 0 0 1 0-5.156"/></svg>
+          <span class="tx"><span class="tt">Pagamento via Pix</span><span class="ss">Praticidade na hora de pagar.</span></span>
+          <span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </button>
       </div>
     </div>
   </section>
@@ -787,6 +858,87 @@ details.pv[open] summary svg{transform:rotate(180deg)}
   </div>
 </div>
 
+<!-- Wi-Fi -->
+<div class="sheet" id="sh-wifi" role="dialog" aria-modal="true" aria-labelledby="wT" tabindex="-1">
+  <div class="s-head">
+    <div class="handle" aria-hidden="true"></div>
+    <div class="s-row">
+      <div><span class="mono">Wi-Fi para clientes</span><h2 class="s-title" id="wT">Conecte-se ao nosso Wi-Fi</h2></div>
+      <button class="x" type="button" data-close aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+  </div>
+  <div class="s-body">
+    <div class="kx-hero" aria-hidden="true">
+      <span class="kx-glow"></span>
+      <svg class="wf-big" viewBox="0 0 24 24" fill="none" stroke="#F5F5F5" stroke-width="1.4" stroke-linecap="round"><path class="wf-a3" d="M2.5 9.2a14 14 0 0 1 19 0"/><path class="wf-a2" d="M5.6 12.6a9.4 9.4 0 0 1 12.8 0"/><path class="wf-a1 yy" d="M8.8 15.9a4.8 4.8 0 0 1 6.4 0"/><circle class="wf-dot" cx="12" cy="19.4" r="1.25" fill="#FDE801" stroke="none"/></svg>
+    </div>
+    <div class="kv">
+      <div class="kv-row">
+        <div class="kv-txt"><span class="mono">Nome da rede</span><span class="kv-val" id="wifiSsid">Jonas celulares</span></div>
+        <button type="button" class="kv-btn" data-copy="ssid" aria-label="Copiar nome da rede"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copiar</span></button>
+      </div>
+      <div class="kv-row">
+        <div class="kv-txt"><span class="mono">Senha</span><span class="kv-val kv-secret" id="wifiPass" aria-live="polite">•••••••••••••••</span></div>
+        <div class="kv-acts">
+          <button type="button" class="kv-btn kv-ico" id="wifiEye" aria-pressed="false" aria-label="Mostrar senha">
+            <svg class="eye-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 6.1A9.7 9.7 0 0 1 12 6c6 0 9.5 6 9.5 6a16.6 16.6 0 0 1-3 3.7M6.3 7.6A16.8 16.8 0 0 0 2.5 12S6 18 12 18a9 9 0 0 0 4-.9M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+          </button>
+          <button type="button" class="kv-btn" data-copy="pass" aria-label="Copiar senha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copiar</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="manual" data-manual hidden>
+      <label class="lb mono" for="wifiManual">Copie manualmente</label>
+      <input class="in" id="wifiManual" readonly>
+      <p class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>Seu navegador não permitiu a cópia automática. Toque no campo, selecione o texto e copie.</p>
+    </div>
+    <p class="note kx-step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>Abra as configurações de Wi-Fi do seu smartphone, selecione a rede Jonas celulares e cole a senha.</p>
+  </div>
+  <div class="s-foot"><p class="send-note" style="margin:0">Rede destinada aos clientes da loja.</p></div>
+</div>
+
+<!-- Pix -->
+<div class="sheet" id="sh-pix" role="dialog" aria-modal="true" aria-labelledby="xT" tabindex="-1">
+  <div class="s-head">
+    <div class="handle" aria-hidden="true"></div>
+    <div class="s-row">
+      <div><span class="mono">Pagamento via Pix</span><h2 class="s-title" id="xT">Pague com Pix</h2></div>
+      <button class="x" type="button" data-close aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+  </div>
+  <div class="s-body">
+    <div class="kx-hero" aria-hidden="true">
+      <span class="kx-glow kx-glow-pix"></span>
+      <svg class="pix-big" viewBox="0 0 24 24"><path fill="#32BCAD" d="M5.283 18.36a3.505 3.505 0 0 0 2.493-1.032l3.6-3.6a.684.684 0 0 1 .946 0l3.613 3.613a3.504 3.504 0 0 0 2.493 1.032h.71l-4.56 4.56a3.647 3.647 0 0 1-5.156 0L4.85 18.36ZM18.428 5.627a3.505 3.505 0 0 0-2.493 1.032l-3.613 3.614a.67.67 0 0 1-.946 0l-3.6-3.6A3.505 3.505 0 0 0 5.283 5.64h-.434l4.573-4.572a3.646 3.646 0 0 1 5.156 0l4.559 4.559ZM1.068 9.422 3.79 6.699h1.492a2.483 2.483 0 0 1 1.744.722l3.6 3.6a1.73 1.73 0 0 0 2.443 0l3.614-3.613a2.482 2.482 0 0 1 1.744-.723h1.767l2.737 2.737a3.646 3.646 0 0 1 0 5.156l-2.736 2.736h-1.768a2.482 2.482 0 0 1-1.744-.722l-3.613-3.613a1.77 1.77 0 0 0-2.444 0l-3.6 3.6a2.483 2.483 0 0 1-1.744.722H3.791l-2.723-2.723a3.646 3.646 0 0 1 0-5.156"/></svg>
+    </div>
+    <div class="kv">
+      <div class="kv-row"><div class="kv-txt"><span class="mono">Estabelecimento</span><span class="kv-val">Jonas Celulares</span></div></div>
+      <div class="kv-row"><div class="kv-txt"><span class="mono">Tipo da chave</span><span class="kv-val">Telefone celular</span></div></div>
+      <div class="kv-row"><div class="kv-txt"><span class="mono">Chave Pix</span><span class="kv-val kv-key">(98) 98521-2627</span></div></div>
+    </div>
+    <div class="manual" data-manual hidden>
+      <label class="lb mono" for="pixManual">Copie manualmente</label>
+      <input class="in" id="pixManual" readonly>
+      <p class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>Seu navegador não permitiu a cópia automática. Toque no campo, selecione o texto e copie.</p>
+    </div>
+    <ol class="steps">
+      <li><span class="mono">01</span>Copie a chave, abra o aplicativo do seu banco e selecione Pix por chave.</li>
+      <li><span class="mono">02</span>Confira o nome do beneficiário e o valor antes de confirmar o pagamento.</li>
+    </ol>
+  </div>
+  <div class="s-foot">
+    <button type="button" class="cpy-main" data-copy="pix" id="pixBtn">
+      <span class="cpy-lbl">Copiar chave Pix</span>
+      <span class="end" aria-hidden="true">
+        <svg class="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+        <svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+      </span>
+    </button>
+    <p class="send-note">Nenhum dado de pagamento é solicitado ou armazenado nesta página.</p>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span id="toastTx">Endereço copiado</span></div>
 
 <script>
@@ -896,7 +1048,8 @@ details.pv[open] summary svg{transform:rotate(180deg)}
   function abrirConsulta(key,from,cat){
     var sh=$('#sh-'+key); if(!sh) return;
     if(key==='acc') setCat(cat||'Acessórios');
-    if(key!=='menu') atualizarConsulta(key);
+    if(builders[key]) atualizarConsulta(key);
+    if(key==='wifi'||key==='pix') prepararPainel(sh);
     if(current && current!==sh){ current.classList.remove('on'); current.setAttribute('aria-hidden','true'); }
     else { opener=from||d.activeElement; }
     current=sh;
@@ -973,26 +1126,87 @@ details.pv[open] summary svg{transform:rotate(180deg)}
     h.addEventListener('pointerup',end); h.addEventListener('pointercancel',end);
   });
 
-  /* ---------- copy address ---------- */
-  var ADDR='Calçadão do Samba, próximo à loja Caruaru TOP 20';
+  /* ---------- sistema de cópia reutilizável ---------- */
   var toast=$('#toast'), tt;
   function showToast(m){ $('#toastTx').textContent=m; toast.classList.add('on'); clearTimeout(tt); tt=setTimeout(function(){toast.classList.remove('on');},2200); }
-  function fallbackCopy(){
-    var ta=d.createElement('textarea'); ta.value=ADDR; ta.setAttribute('readonly','');
+  function copiaLegada(texto){
+    var ta=d.createElement('textarea'); ta.value=texto; ta.setAttribute('readonly','');
     ta.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';
-    d.body.appendChild(ta); ta.select(); ta.setSelectionRange(0,ADDR.length);
+    d.body.appendChild(ta); ta.focus({preventScroll:true}); ta.select(); ta.setSelectionRange(0,texto.length);
     var ok=false; try{ok=d.execCommand('copy');}catch(e){}
     d.body.removeChild(ta); return ok;
   }
+  // Copia o texto exatamente como está (espaços preservados). Chamada direto no toque.
+  // aoConcluir(true) só quando a cópia de fato ocorreu.
+  function copiarTexto(texto,aoConcluir){
+    var fim=function(ok){ try{aoConcluir(!!ok);}catch(e){} };
+    if(navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext){
+      navigator.clipboard.writeText(texto).then(function(){fim(true);},function(){fim(copiaLegada(texto));});
+    } else fim(copiaLegada(texto));
+  }
+  // Fallback visível: campo selecionável dentro do painel
+  function copiaManual(sh,texto){
+    var box=$('[data-manual]',sh); if(!box) return;
+    var inp=$('input',box); inp.value=texto; box.hidden=false;
+    try{inp.focus({preventScroll:true}); inp.select(); inp.setSelectionRange(0,texto.length);}catch(e){}
+    try{box.scrollIntoView({block:'nearest'});}catch(e){}
+  }
+
+  // endereço (comportamento existente)
+  var ADDR='Calçadão do Samba, próximo à loja Caruaru TOP 20';
   $('#copyAddr').addEventListener('click',function(){
     var lbl=$('#copyLbl');
-    function done(ok){
+    copiarTexto(ADDR,function(ok){
       showToast(ok?'Endereço copiado':'Não foi possível copiar');
       if(ok){ lbl.textContent='Copiado'; setTimeout(function(){lbl.textContent='Copiar endereço';},2000); }
-    }
-    if(navigator.clipboard && window.isSecureContext){
-      navigator.clipboard.writeText(ADDR).then(function(){done(true);},function(){done(fallbackCopy());});
-    } else done(fallbackCopy());
+    });
+  });
+
+  /* ---------- Wi-Fi & Pix ---------- */
+  var DADOS={
+    ssid:{valor:'Jonas celulares', ok:'Nome da rede copiado!'},
+    pass:{valor:'JONAS CELULARES', ok:'Senha copiada!'},
+    pix:{valor:'98985212627', ok:'Chave copiada!'}
+  };
+  var pass=$('#wifiPass'), eye=$('#wifiEye');
+  var MASK=Array(DADOS.pass.valor.length+1).join('•');
+  pass.textContent=MASK;
+  eye.addEventListener('click',function(){
+    var show=eye.getAttribute('aria-pressed')!=='true';
+    eye.setAttribute('aria-pressed',show?'true':'false');
+    eye.setAttribute('aria-label',show?'Ocultar senha':'Mostrar senha');
+    pass.textContent=show?DADOS.pass.valor:MASK;
+    pass.classList.toggle('shown',show);
+  });
+  // estado inicial ao abrir: senha oculta, campo manual escondido
+  function prepararPainel(sh){
+    var m=$('[data-manual]',sh); if(m) m.hidden=true;
+    if(sh.id==='sh-wifi' && eye.getAttribute('aria-pressed')==='true') eye.click();
+  }
+  $$('[data-copy]').forEach(function(btn){
+    var timer;
+    btn.addEventListener('click',function(e){
+      var sh=btn.closest('.sheet');
+      if(sh!==current || Date.now()-openedAt<350){ e.preventDefault(); return; } // ignora toque fantasma da abertura
+      var item=DADOS[btn.getAttribute('data-copy')]; if(!item) return;
+      copiarTexto(item.valor,function(ok){
+        if(!ok){ copiaManual(sh,item.valor); showToast('Copie manualmente pelo campo exibido'); return; }
+        var m=$('[data-manual]',sh); if(m) m.hidden=true;
+        btn.classList.remove('ok'); void btn.offsetWidth; btn.classList.add('ok');
+        if(btn.id==='pixBtn'){
+          var l=$('.cpy-lbl',btn); l.textContent=item.ok;
+        } else {
+          var s=$('span',btn); if(s) s.textContent='Copiado';
+          showToast(item.ok);
+        }
+        clearTimeout(timer);
+        timer=setTimeout(function(){
+          btn.classList.remove('ok');
+          if(btn.id==='pixBtn') $('.cpy-lbl',btn).textContent='Copiar chave Pix';
+          else { var s2=$('span',btn); if(s2) s2.textContent='Copiar'; }
+        },2400);
+      });
+    });
   });
 
   /* ---------- motion ---------- */
